@@ -1,0 +1,242 @@
+/*
+   Project oops
+
+   Gradle build file for JaCaMo Applications
+   April 13, 2025 - 20:56:05
+*/
+
+plugins {
+    id 'com.gradleup.shadow' version '8.3.3'
+    id 'java'
+    id 'maven-publish'
+}
+
+defaultTasks 'run'
+
+apply from: '.jcm-deps.gradle' // this file contains dependencies declared in the .jcm files
+
+version '1.0'
+group   'org.jacamo'
+
+repositories {
+    maven { url "https://raw.githubusercontent.com/jacamo-lang/mvn-repo/master" }
+    maven { url "https://repo.gradle.org/gradle/libs-releases" }
+
+    //maven { url "http://jacamo.sourceforge.net/maven2" }
+    //maven { url "https://jade.tilab.com/maven/" }
+
+    flatDir { dirs 'lib' }
+
+    mavenCentral()
+    maven { url "https://jitpack.io" }
+
+}
+
+dependencies {
+    implementation('org.jacamo:jacamo:1.3.0')
+    implementation('org.apache.commons:commons-math3:3.6.1')
+}
+
+sourceSets {
+    main {
+        java {
+            srcDir 'src/env'
+            srcDir 'src/agt'
+            srcDir 'src/org'
+            srcDir 'src/int'
+            srcDir 'src/java'
+        }
+        resources {
+            srcDir 'src/resources'
+        }
+    }
+}
+
+task run (type: JavaExec, dependsOn: 'classes') {
+    group       ' JaCaMo'
+    description 'runs the JaCaMo application'
+    doFirst {
+        mkdir 'log'
+    }
+    mainClass = 'jacamo.infra.JaCaMoLauncher'
+    args = ['oops.jcm', '--log-conf', 'logging.properties', "--no-gui"]
+    jvmArgs = [
+        // Memória - igualar min e max reduz overhead de resize
+        '-Xmx4G',
+        '-Xms4G',                    // Igual ao max para evitar resize
+        '-Xss2m',                    // Stack size
+        
+        // G1GC com tuning agressivo para 24 threads e muitos objetos de curta duração
+        '-XX:+UseG1GC',
+        '-XX:MaxGCPauseMillis=50',              // Pausa máxima (50ms é bom para simulação)
+        '-XX:G1HeapRegionSize=4m',              // Regiões menores = menos fragmentação
+        '-XX:+UnlockExperimentalVMOptions',
+        '-XX:G1NewSizePercent=30',                // 30% para novos objetos
+        '-XX:G1MaxNewSizePercent=40',            // Até 40% para novos objetos
+        '-XX:G1MixedGCCountTarget=8',             // Mais ciclos de mixed GC
+        '-XX:InitiatingHeapOccupancyPercent=45',  // Iniciar GC mais cedo (45% em vez de 60%)
+        '-XX:ConcGCThreads=8',                   // Threads concorrentes (1/3 das lógicas)
+        '-XX:ParallelGCThreads=12',              // Threads paralelas (cores físicos)
+        '-XX:G1ConcRefinementThreads=8',         // Threads de refinamento
+        '-XX:G1ReservePercent=10',               // Reserva para evitar OOM durante GC
+        
+        // Otimizações gerais Java 21
+        '-XX:+DisableExplicitGC',    // Desabilita System.gc() explícito
+        '-XX:+UseStringDeduplication', // Deduplica strings (economiza memória)
+        '-XX:+ParallelRefProcEnabled', // Processa referências em paralelo
+        
+        // Metaspace - evitar resize dinâmico
+        '-XX:MetaspaceSize=256m',
+        '-XX:MaxMetaspaceSize=512m',
+        
+        // Compilador JIT - otimizações para performance
+        '-XX:+TieredCompilation',
+        '-XX:TieredStopAtLevel=1',   // Compila mais rápido (trade-off)
+        // '-XX:TieredStopAtLevel=4', // Para máxima performance (mais lento no início)
+        
+        // Logging do GC (opcional, para diagnóstico)
+        '-Xlog:gc*:file=log/gc.log:time,level,tags:filecount=3,filesize=10M'
+    ]
+    classpath sourceSets.main.runtimeClasspath
+}
+
+task buildJCMDeps (type: JavaExec, dependsOn: 'classes') {
+    mainClass = 'jacamo.infra.RunJaCaMoProject'
+    args = ['oops.jcm', '--deps']
+    classpath sourceSets.main.runtimeClasspath
+}
+
+jar {
+    duplicatesStrategy 'exclude'
+
+    archiveBaseName = project.name
+
+    from (project.projectDir.absolutePath + '/src') {
+        include '**/*.asl'
+        include '**/*.xml'
+        include '**/*.sai'
+        include '**/*.ptl'
+        include '**/*.jcm'
+        exclude 'test'
+    }
+    from (project.buildDir.absolutePath + '/classes') {
+        include '**/*'
+    }
+
+    manifest {
+        attributes 'Main-Class': 'jacamo.infra.JaCaMoLauncher'
+    }
+}
+
+publishing {
+    publications {
+        maven(MavenPublication) {
+            from components.java
+        }
+    }
+}
+
+shadowJar {
+    doFirst {
+        copy {
+            from 'oops.jcm'
+            rename 'oops.jcm','default.jcm'
+            into project.buildDir.absolutePath + '/jcm'
+        }
+    }
+    archiveFileName = "jacamo-${project.name}-${project.version}-all.jar" // the name must start with jacamo so that jacamo...jar is found in the classpath
+    from (project.projectDir.absolutePath + '/src') {
+        include '**/*.asl'
+        include '**/*.xml'
+        include '**/*.sai'
+        include '**/*.ptl'
+        include '**/*.jcm'
+        include '*.properties'
+        exclude 'test'
+    }
+    from (project.buildDir.absolutePath + '/classes') {
+        include '**/*'
+    }
+    from (project.buildDir.absolutePath + '/jcm') {
+        include '**/*'
+    }
+    from (project.projectDir.absolutePath + '/') {
+        include '*.properties'
+    }
+
+    doLast {
+        println("You can run your application with: java -jar build/libs/jacamo-${project.name}-${project.version}-all.jar")
+    }
+}
+
+
+task testJaCaMo {
+    description 'runs JaCaMo unit tests'
+    def errorOnTests = false
+    outputs.upToDateWhen { false } // disable cache
+
+    doFirst {
+        try {
+            javaexec {
+                mainClass = 'jacamo.infra.JaCaMoLauncher'
+                if (gradle.startParameter.logLevel.toString().equals("DEBUG")) {
+                    args = ['src/test/tests.jcm', '--log-conf', '$jason/templates/console-debug-logging.properties']
+                } else if (gradle.startParameter.logLevel.toString().equals("INFO")) {
+                    args = ['src/test/tests.jcm', '--log-conf', '$jason/templates/console-info-logging.properties']
+                } else {
+                    args = ['src/test/tests.jcm', '--log-conf', '$jason/templates/console-lifecycle-logging.properties']
+                }
+                classpath sourceSets.main.runtimeClasspath
+
+                errorOutput = new ByteArrayOutputStream()
+                standardOutput = new ByteArrayOutputStream()
+
+                ext.stdout = {
+                    return standardOutput.toString()
+                }
+                ext.errout = {
+                    return errorOutput.toString()
+                }
+            }
+        } catch (Exception e) {
+            errorOnTests = true
+        }
+    }
+
+    doLast {
+        def styler = 'black red green yellow blue magenta cyan white'
+            .split().toList().withIndex(30)
+            .collectEntries { key, val -> [(key) : { "\033[${val}m${it}\033[0m" }] }
+
+        def std = stdout()
+        std.splitEachLine('\n') { String line ->
+            line = line.replace("TESTING","${styler['yellow']('TESTING')}")
+            line = line.replace("PASSED","${styler['green']('PASSED')}")
+            line = line.replace("FAILED","${styler['red']('FAILED')}")
+            line = line.replace("TODO","${styler['magenta']('TODO')}")
+            line = line.replace("LAUNCHING","${styler['blue']('LAUNCHING')}")
+            println line
+        }
+
+        def err = errout()
+        err.splitEachLine('\n') { String line ->
+            line = line.replace("TESTING","${styler['yellow']('TESTING')}")
+            line = line.replace("PASSED","${styler['green']('PASSED')}")
+            line = line.replace("FAILED","${styler['red']('FAILED')}")
+            line = line.replace("TODO","${styler['magenta']('TODO')}")
+            line = line.replace("LAUNCHING","${styler['blue']('LAUNCHING')}")
+            println line
+        }
+
+        if (errorOnTests) {
+            throw new GradleException('JaCaMo unit tests: ERROR!')
+        }
+    }
+}
+tasks.test.finalizedBy testJaCaMo
+
+clean {
+    delete 'bin'
+    delete 'build'
+    delete 'log'
+}

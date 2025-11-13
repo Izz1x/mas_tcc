@@ -1,0 +1,369 @@
+/*
+    Simulação do Mercado de Milho no Brasil
+    ---------------------------
+
+    JaCaMo Application File
+
+    Este arquivo define o estado inicial do MAS (agentes iniciais, ambiente, organização, etc.)
+    para a simulação do mercado de milho usando sistemas multiagentes.
+
+    Baseado no artigo "APPLICATION OF AGENT BASED SIMULATION TO ANALYZE THE IMPACT OF TAX POLICY ON SOYBEAN SUPPLY CHAIN"
+
+    JaCaMo 1.3.0
+    Abril 13, 2025 - 20:56:05
+*/
+
+mas oops {
+
+  // Agente governo (coordenador da simulação)
+  agent governo: governo.asl {
+    focus: sim.coordinator
+  }
+
+  // Agentes produtores de milho por estado (produção diária contínua)
+  // Principais estados produtores de milho no Brasil
+  
+  // Mato Grosso - Maior produtor
+  agent produtor_MT: produtor_estado.asl {
+    focus: sim.csvReader
+    focus: sim.csvWriter
+    focus: sim.dataProcessor
+    focus: sim.coordinator
+  }
+  
+  // // Paraná - Segundo maior produtor
+  agent produtor_PR: produtor_estado.asl {
+    focus: sim.csvReader
+    focus: sim.csvWriter
+    focus: sim.dataProcessor
+    focus: sim.coordinator
+  }
+  
+  // Goiás - Terceiro maior produtor
+  agent produtor_GO: produtor_estado.asl {
+    focus: sim.csvReader
+    focus: sim.csvWriter
+    focus: sim.dataProcessor
+    focus: sim.coordinator
+  }
+  
+  // // Mato Grosso do Sul
+  agent produtor_MS: produtor_estado.asl {
+    focus: sim.csvReader
+    focus: sim.csvWriter
+    focus: sim.dataProcessor
+    focus: sim.coordinator
+  }
+  
+  // // Rio Grande do Sul
+  agent produtor_RS: produtor_estado.asl {
+    focus: sim.csvReader
+    focus: sim.csvWriter
+    focus: sim.dataProcessor
+    focus: sim.coordinator
+  }
+  
+  // // São Paulo
+  agent produtor_SP: produtor_estado.asl {
+    focus: sim.csvReader
+    focus: sim.csvWriter
+    focus: sim.dataProcessor
+    focus: sim.coordinator
+  }
+  
+  // // Minas Gerais
+  agent produtor_MG: produtor_estado.asl {
+    focus: sim.csvReader
+    focus: sim.csvWriter
+    focus: sim.dataProcessor
+    focus: sim.coordinator
+  }
+  
+  // // Bahia
+  agent produtor_BA: produtor_estado.asl {
+    focus: sim.csvReader
+    focus: sim.csvWriter
+    focus: sim.dataProcessor
+    focus: sim.coordinator
+  }
+  
+  // // Santa Catarina
+  agent produtor_SC: produtor_estado.asl {
+    focus: sim.csvReader
+    focus: sim.csvWriter
+    focus: sim.dataProcessor
+    focus: sim.coordinator
+  }
+  
+  // // Maranhão
+  agent produtor_MA: produtor_estado.asl {
+    focus: sim.csvReader
+    focus: sim.csvWriter
+    focus: sim.dataProcessor
+    focus: sim.coordinator
+  }
+  
+  // // Piauí
+  agent produtor_PI: produtor_estado.asl {
+    focus: sim.csvReader
+    focus: sim.csvWriter
+    focus: sim.dataProcessor
+    focus: sim.coordinator
+  }
+  
+  // // Tocantins
+  agent produtor_TO: produtor_estado.asl {
+    focus: sim.csvReader
+    focus: sim.csvWriter
+    focus: sim.dataProcessor
+    focus: sim.coordinator
+  }
+  
+  // // Distrito Federal
+  agent produtor_DF: produtor_estado.asl {
+    focus: sim.csvReader
+    focus: sim.csvWriter
+    focus: sim.dataProcessor
+    focus: sim.coordinator
+  }
+
+  // // Acre
+  agent produtor_AC: produtor_estado.asl {
+    focus: sim.csvReader
+    focus: sim.csvWriter
+    focus: sim.dataProcessor
+    focus: sim.coordinator
+  }
+
+  // // Alagoas
+  agent produtor_AL: produtor_estado.asl {
+    focus: sim.csvReader
+    focus: sim.csvWriter
+    focus: sim.dataProcessor
+    focus: sim.coordinator
+  }
+
+  // // Amapá
+  agent produtor_AP: produtor_estado.asl {
+    focus: sim.csvReader
+    focus: sim.csvWriter
+    focus: sim.dataProcessor
+    focus: sim.coordinator
+  }
+
+  // // Amazonas
+  agent produtor_AM: produtor_estado.asl {
+    focus: sim.csvReader
+    focus: sim.csvWriter
+    focus: sim.dataProcessor
+    focus: sim.coordinator
+  }
+
+  // // Ceará
+  agent produtor_CE: produtor_estado.asl {
+    focus: sim.csvReader
+    focus: sim.csvWriter
+    focus: sim.dataProcessor
+    focus: sim.coordinator
+  }
+
+  // // Espírito Santo
+  agent produtor_ES: produtor_estado.asl {
+    focus: sim.csvReader
+    focus: sim.csvWriter
+    focus: sim.dataProcessor
+    focus: sim.coordinator
+  }
+
+  // // Pará
+  agent produtor_PA: produtor_estado.asl {
+    focus: sim.csvReader
+    focus: sim.csvWriter
+    focus: sim.dataProcessor
+    focus: sim.coordinator
+  }
+
+  // // Paraíba
+  agent produtor_PB: produtor_estado.asl {
+    focus: sim.csvReader
+    focus: sim.csvWriter
+    focus: sim.dataProcessor
+    focus: sim.coordinator
+  }
+
+  // // Pernambuco
+  agent produtor_PE: produtor_estado.asl {
+    focus: sim.csvReader
+    focus: sim.csvWriter
+    focus: sim.dataProcessor
+    focus: sim.coordinator
+  }
+
+  // // Rio de Janeiro
+  agent produtor_RJ: produtor_estado.asl {
+    focus: sim.csvReader
+    focus: sim.csvWriter
+    focus: sim.dataProcessor
+    focus: sim.coordinator
+  }
+
+  // // Rio Grande do Norte
+  agent produtor_RN: produtor_estado.asl {
+    focus: sim.csvReader
+    focus: sim.csvWriter
+    focus: sim.dataProcessor
+    focus: sim.coordinator
+  }
+
+  // // Rondônia
+  agent produtor_RO: produtor_estado.asl {
+    focus: sim.csvReader
+    focus: sim.csvWriter
+    focus: sim.dataProcessor
+    focus: sim.coordinator
+  }
+
+  // // Roraima
+  agent produtor_RR: produtor_estado.asl {
+    focus: sim.csvReader
+    focus: sim.csvWriter
+    focus: sim.dataProcessor
+    focus: sim.coordinator
+  }
+
+  // // Sergipe
+  agent produtor_SE: produtor_estado.asl {
+    focus: sim.csvReader
+    focus: sim.csvWriter
+    focus: sim.dataProcessor
+    focus: sim.coordinator
+  }
+
+  // Agentes traders (distribuição)
+  agent trader_1: trader_1.asl { // This is the benchmark. Average cost, average reaction speed.
+    focus: sim.csvReader
+    focus: sim.csvWriter
+    focus: sim.dataProcessor
+    focus: sim.coordinator
+    beliefs:  my_cost(5.0),
+              my_learning_rate(0.5),
+              my_resale_belief(80.0),
+              p_domestic_max(90.0),
+              p_domestic_tax_rate(0.12),
+              p_export_tax_rate(0.0)
+  }
+  agent trader_2: trader_1.asl { // "Conservative Powerhouse"
+    focus: sim.csvReader
+    focus: sim.csvWriter
+    focus: sim.dataProcessor
+    focus: sim.coordinator
+    beliefs:  my_cost(2.0),
+              my_learning_rate(0.1),
+              my_resale_belief(80.0),
+              p_domestic_max(90.0),
+              p_domestic_tax_rate(0.12),
+              p_export_tax_rate(0.0)
+  }
+  agent trader_3: trader_1.asl { // "Aggressive Newcomer"
+    focus: sim.csvReader
+    focus: sim.csvWriter
+    focus: sim.dataProcessor
+    focus: sim.coordinator
+    beliefs:  my_cost(7.0),
+              my_learning_rate(0.9),
+              my_resale_belief(80.0),
+              p_domestic_max(90.0),
+              p_domestic_tax_rate(0.12),
+              p_export_tax_rate(0.0)
+  }
+  agent trader_4: governo_trader.asl {
+    focus: sim.csvReader
+    focus: sim.csvWriter
+    focus: sim.dataProcessor
+    focus: sim.coordinator
+    beliefs:  my_cost(5.0),
+              my_learning_rate(0.5),
+              my_resale_belief(80.0),
+              p_domestic_max(90.0),
+              p_domestic_tax_rate(0.0),
+              p_export_tax_rate(0.0),
+              stock_cap_multiplier(30.0) // 30 days of production
+    }
+
+  // Agentes consumidores industriais
+  agent consumidor_industria_1: consumidor_industria_1.asl {
+    focus: sim.csvReader
+    focus: sim.csvWriter
+    focus: sim.dataProcessor
+    focus: sim.coordinator
+    beliefs:  my_max_price(90.0),
+    my_base_aggressiveness(0.95),
+    my_aggressiveness_variability(0.04)
+  }
+  agent consumidor_industria_2: consumidor_industria_1.asl {
+    focus: sim.csvReader
+    focus: sim.csvWriter
+    focus: sim.dataProcessor
+    focus: sim.coordinator
+    beliefs:  my_max_price(90.0),
+    my_base_aggressiveness(0.95),
+    my_aggressiveness_variability(0.04)
+  }
+  agent consumidor_industria_3: consumidor_industria_1.asl {
+    focus: sim.csvReader
+    focus: sim.csvWriter
+    focus: sim.dataProcessor
+    focus: sim.coordinator
+    beliefs:  my_max_price(90.0),
+    my_base_aggressiveness(0.95),
+    my_aggressiveness_variability(0.04)
+  }
+
+  // Agentes portos (exportação)
+  agent porto_santos: porto.asl {
+    focus: sim.csvReader
+    focus: sim.csvWriter
+    focus: sim.dataProcessor
+    focus: sim.coordinator
+    beliefs:  my_base_margin_percent(0.05),
+    my_margin_variability(0.03)
+
+  }
+  agent porto_paranagua: porto.asl {
+    focus: sim.csvReader
+    focus: sim.csvWriter
+    focus: sim.dataProcessor
+    focus: sim.coordinator
+    beliefs:  my_base_margin_percent(0.05),
+    my_margin_variability(0.03)
+  }
+  agent porto_rio_grande: porto.asl {
+    focus: sim.csvReader
+    focus: sim.csvWriter
+    focus: sim.dataProcessor
+    focus: sim.coordinator
+    beliefs:  my_base_margin_percent(0.05),
+    my_margin_variability(0.03)
+  }
+
+  agent porto_itaqui: porto.asl {
+    focus: sim.csvReader
+    focus: sim.csvWriter
+    focus: sim.dataProcessor
+    focus: sim.coordinator
+    beliefs:  my_base_margin_percent(0.05),
+    my_margin_variability(0.03)
+  }
+
+  // Workspace para logging e monitoramento
+  workspace sim {
+      artifact csvReader: example.CSVReader("./csv/")  
+      artifact csvWriter: example.CSVWriter("./csv/output.csv")
+      artifact dataProcessor: example.DataProcessor
+      // Scenario 1: 2 traders (no trader_4)
+      // artifact coordinator: example.Coordinator(27,3,3,4,1)
+      // Scenario 2: 3 traders (with trader_4/governo_trader)
+      artifact coordinator: example.Coordinator(27,3,3,4,2)
+  }
+  
+}
